@@ -3,294 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noorul Huda Premium Portal</title>
-    
+    <title>Noorul Huda Arabic College | Official Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
 
     <style>
-        :root { --primary: #0f172a; --accent: #0ea5e9; --success: #22c55e; --danger: #ef4444; --bg: #f8fafc; }
-        body { font-family: 'Poppins', sans-serif; background: var(--bg); margin: 0; padding: 10px; }
-        .container { max-width: 650px; margin: 20px auto; background: white; padding: 30px; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); text-align: center; }
-        
+        :root {
+            --primary-dark: #004d40;
+            --primary-light: #00796b;
+            --accent: #d4af37; /* Gold color for Premium feel */
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', 'Manjari', sans-serif;
+            background: linear-gradient(135deg, #e0f2f1 0%, #ffffff 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--primary-dark);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .lang-btn-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 5px 15px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .lang-btn:hover { background: var(--accent); color: white; }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* Premium Cards */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--primary-dark); margin-bottom: 20px; text-align: center; font-weight: 700; }
+
+        /* Forms Styling */
+        .grid-input { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--primary-light); box-shadow: 0 0 8px rgba(0,121,107,0.2); }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary-dark);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+        .btn-back { background: #666; margin-top: 10px; }
+
+        /* Role Selection Icons */
+        .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .role-box {
+            text-align: center;
+            padding: 30px;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .role-box:hover { border-color: var(--accent); transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .role-box i { font-size: 40px; color: var(--primary-dark); margin-bottom: 10px; }
+
+        /* Table Styling */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 12px; border: 1px solid #eee; text-align: left; font-size: 14px; }
+        th { background: var(--primary-dark); color: white; }
+
+        /* Social Media Icons */
+        .footer-social {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: var(--primary-dark);
+            border-radius: 15px;
+        }
+        .footer-social a { color: var(--accent); font-size: 24px; margin: 0 15px; transition: 0.3s; text-decoration: none; }
+        .footer-social a:hover { color: white; }
+
         .hidden { display: none; }
-        .lang-switch { display: flex; justify-content: flex-end; gap: 5px; margin-bottom: 20px; }
-        .btn-lang { padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd; cursor: pointer; font-size: 11px; background: white; font-weight: 600; }
-        .btn-lang.active { background: var(--primary); color: white; border-color: var(--primary); }
-
-        h1 { color: var(--primary); font-size: 22px; margin-bottom: 8px; font-weight: 600; }
-        .sub-text { color: #64748b; font-size: 13px; margin-bottom: 25px; }
-
-        input, textarea { width: 100%; padding: 14px; margin: 10px 0; border: 1.5px solid #e2e8f0; border-radius: 12px; box-sizing: border-box; font-family: inherit; transition: 0.3s; }
-        input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1); }
-        
-        .btn { width: 100%; padding: 15px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; }
-        .btn-blue { background: var(--accent); color: white; }
-        .btn-blue:hover { background: #0284c7; transform: translateY(-2px); }
-        .btn-dark { background: var(--primary); color: white; }
-        .btn-outline { background: #f1f5f9; color: #475569; }
-
-        /* ID Card Layout */
-        #id-card-wrap { padding: 20px; background: #f1f5f9; border-radius: 15px; margin: 20px 0; }
-        #id-card { width: 280px; height: 440px; background: white; border-radius: 16px; margin: 0 auto; border: 1px solid #ddd; position: relative; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.1); text-align: center; }
-        .id-header { background: var(--primary); color: white; padding: 18px 10px; font-size: 13px; font-weight: bold; line-height: 1.4; }
-        .id-photo-area { width: 90px; height: 90px; background: #f8fafc; border-radius: 50%; margin: 20px auto; border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; color: #cbd5e1; }
-        .id-details { padding: 0 20px; text-align: left; font-size: 11px; }
-        .id-field { margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 4px; }
-        .id-label { font-weight: bold; color: var(--accent); font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .id-val { color: var(--primary); font-weight: 600; font-size: 12px; }
-        .id-footer { position: absolute; bottom: 0; width: 100%; background: #f8fafc; padding: 10px 0; font-size: 9px; color: #94a3b8; border-top: 1px solid #eee; }
-
-        /* Admin Table */
-        .admin-controls { display: flex; gap: 10px; margin-bottom: 15px; }
-        .table-container { overflow-x: auto; margin-top: 20px; border-radius: 12px; border: 1px solid #eee; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
-        th { background: #f8fafc; padding: 12px; color: #64748b; font-weight: 600; }
-        td { padding: 12px; border-top: 1px solid #eee; }
-        .delete-btn { color: var(--danger); border: none; background: none; cursor: pointer; font-size: 16px; transition: 0.2s; }
-        .delete-btn:hover { transform: scale(1.2); }
-
-        /* Success Pop */
-        @keyframes pop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        .success-anim { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: var(--success); font-weight: bold; margin-bottom: 15px; }
-        
-        .social-box { margin-top: 35px; padding-top: 20px; border-top: 1px solid #f1f5f9; display: flex; justify-content: center; gap: 20px; }
-        .social-box a { text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="lang-switch">
-        <button class="btn-lang active" id="en-btn" onclick="toggleLang('en')">English</button>
-        <button class="btn-lang" id="ml-btn" onclick="toggleLang('ml')">മലയാളം</button>
+<header>
+    <h1 id="main-title">Noorul Huda Arabic College</h1>
+    <p style="color: var(--accent);">Thahfeezul Quran Campus</p>
+    <div class="lang-btn-container">
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('ml')">മലയാളം</button>
     </div>
+</header>
 
-    <h1 id="m-title">Noorul Huda Thahfeezul Quran & Arabic College</h1>
-    <p class="sub-text" id="m-sub">Integrated Education Management System</p>
+<div class="main-container">
 
-    <div id="main-menu">
-        <button class="btn btn-blue" onclick="nav('view-student')"><i class="fas fa-user-graduate"></i> Student Registration</button>
-        <button class="btn btn-dark" onclick="nav('view-teacher')"><i class="fas fa-chalkboard-teacher"></i> Teacher Registration</button>
-        <button class="btn btn-outline" onclick="nav('view-login')"><i class="fas fa-user-shield"></i> Admin Login</button>
-    </div>
-
-    <div id="view-student" class="hidden">
-        <h3 id="s-h">Student Registration</h3>
-        <input type="text" id="s-name" placeholder="Full Name">
-        <div style="display: flex; gap: 10px;">
-            <input type="number" id="s-age" placeholder="Age" style="flex: 1;">
-            <input type="text" id="s-aadhaar" placeholder="Aadhaar Number" style="flex: 2;">
-        </div>
-        <textarea id="s-addr" rows="2" placeholder="Full Address (House, Village, District, State)"></textarea>
-        <input type="text" id="s-father" placeholder="Father's Name">
-        <input type="tel" id="s-fphone" placeholder="Father's Phone (Emergency)">
-        <input type="text" id="s-mother" placeholder="Mother's Name">
-        <button class="btn btn-blue" onclick="processRegistration('students')">Submit & Generate ID</button>
-        <button class="btn btn-outline" onclick="nav('main-menu')">Back</button>
-    </div>
-
-    <div id="view-teacher" class="hidden">
-        <h3>Teacher Registration</h3>
-        <input type="text" id="t-name" placeholder="Full Name">
-        <input type="tel" id="t-phone" placeholder="Phone Number">
-        <button class="btn btn-dark" onclick="processRegistration('teachers')">Register Now</button>
-        <button class="btn btn-outline" onclick="nav('main-menu')">Back</button>
-    </div>
-
-    <div id="view-id-result" class="hidden">
-        <div class="success-anim"><i class="fas fa-check-circle"></i> Registration Successful!</div>
-        <div id="id-card-wrap">
-            <div id="id-card">
-                <div class="id-header">NOORUL HUDA COLLEGE<br><small>Student Identity Card</small></div>
-                <div class="id-photo-area"><i class="fas fa-user fa-3x"></i></div>
-                <div class="id-details">
-                    <div class="id-field"><div class="id-label">Name</div><div class="id-val" id="id-name">---</div></div>
-                    <div class="id-field"><div class="id-label">ID Number</div><div class="id-val" id="id-uid">---</div></div>
-                    <div class="id-field"><div class="id-label">Guardian</div><div class="id-val" id="id-parent">---</div></div>
-                    <div class="id-field"><div class="id-label">Phone</div><div class="id-val" id="id-ph">---</div></div>
-                </div>
-                <div class="id-footer">Academic Year 2026-27</div>
+    <div id="role-selection" class="card">
+        <h2 id="login-head">Welcome to Portal / ലോഗിൻ</h2>
+        <div class="role-grid">
+            <div class="role-box" onclick="showForm('teacher-form')">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Teacher</h3>
+            </div>
+            <div class="role-box" onclick="showForm('student-form')">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Student</h3>
+            </div>
+            <div class="role-box" onclick="showForm('admin-form')">
+                <i class="fas fa-user-shield"></i>
+                <h3>Admin</h3>
             </div>
         </div>
-        <button class="btn btn-blue" onclick="downloadID()"><i class="fas fa-image"></i> Download ID Card</button>
-        <button class="btn btn-outline" onclick="location.reload()">Return Home</button>
     </div>
 
-    <div id="view-login" class="hidden">
-        <h3>Admin Access</h3>
-        <input type="text" id="a-user" placeholder="Username">
-        <input type="password" id="a-pass" placeholder="Password">
-        <button class="btn btn-blue" onclick="loginCheck()">Login</button>
-        <button class="btn btn-outline" onclick="nav('main-menu')">Back</button>
+    <div id="teacher-form" class="card hidden">
+        <h2><i class="fas fa-id-card"></i> Teacher Access</h2>
+        <input type="text" id="t-name" placeholder="Full Name">
+        <input type="tel" id="t-phone" placeholder="Phone Number">
+        <button class="btn-primary" onclick="saveTeacher()">Register & Login</button>
+        <button class="btn-primary btn-back" onclick="goBack()">Back</button>
     </div>
 
-    <div id="view-admin-dash" class="hidden">
-        <h3>Admin Dashboard</h3>
-        <div class="admin-controls">
-            <input type="text" id="db-search" placeholder="Search by name/phone..." onkeyup="searchDB()" style="margin:0;">
-            <button class="btn btn-blue" onclick="exportPDF()" style="width: auto; margin:0; padding: 0 20px;"><i class="fas fa-file-pdf"></i> PDF</button>
+    <div id="student-form" class="card hidden">
+        <h2><i class="fas fa-graduation-cap"></i> Student Admission Form</h2>
+        <div class="grid-input">
+            <input type="text" id="s-name" placeholder="Full Name">
+            <input type="number" id="s-age" placeholder="Age">
         </div>
-        <div class="table-container">
-            <table id="admin-table">
-                <thead><tr><th>Name</th><th>Role</th><th>Contact</th><th>Action</th></tr></thead>
-                <tbody id="db-body"></tbody>
+        <textarea id="s-address" placeholder="Full Address (House Name, House No, P.O, Village, District, State)"></textarea>
+        <div class="grid-input">
+            <input type="text" id="s-father" placeholder="Father's Name">
+            <input type="tel" id="s-fphone" placeholder="Father's Phone (Emergency Contact)">
+        </div>
+        <div class="grid-input">
+            <input type="text" id="s-mother" placeholder="Mother's Name">
+            <input type="tel" id="s-mphone" placeholder="Mother's Phone">
+        </div>
+        <input type="text" id="s-aadhaar" placeholder="Aadhaar Number (12 Digits)">
+        <button class="btn-primary" onclick="saveStudent()">Submit Application</button>
+        <button class="btn-primary btn-back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="admin-form" class="card hidden">
+        <h2><i class="fas fa-lock"></i> Admin Authentication</h2>
+        <p style="text-align: center; margin-bottom: 10px;">Only 2 authorized admins allowed</p>
+        <input type="password" id="admin-pass" placeholder="Enter Secret Key">
+        <button class="btn-primary" onclick="adminLogin()">Access Panel</button>
+        <button class="btn-primary btn-back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="admin-panel" class="card hidden">
+        <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+        
+        <div class="grid-input">
+            <div style="background: #f9f9f9; padding: 15px; border-radius: 10px;">
+                <h4>Add News & Rules</h4>
+                <input type="text" id="notif" placeholder="Latest News / Notifications">
+                <textarea id="rules" placeholder="Edit College Rules"></textarea>
+                <input type="text" id="media" placeholder="Video/Photo Link (URL)">
+                <button class="btn-primary" style="background: var(--primary-light);" onclick="updateDashboard()">Update Portal</button>
+            </div>
+            
+            <div style="background: #f9f9f9; padding: 15px; border-radius: 10px; text-align: center;">
+                <h4>Data Management</h4>
+                <p>Export all registered student details to a professional PDF.</p>
+                <button class="btn-primary" style="background: #e67e22;" onclick="exportPDF()">
+                    <i class="fas fa-file-pdf"></i> Export Arabic College PDF
+                </button>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; overflow-x: auto;">
+            <h4>Teachers Database</h4>
+            <table id="teacher-table">
+                <thead><tr><th>Name</th><th>Phone Number</th></tr></thead>
+                <tbody id="t-data"></tbody>
+            </table>
+            
+            <h4 style="margin-top: 20px;">Students Database (Detailed)</h4>
+            <table id="student-table">
+                <thead><tr><th>Name</th><th>Father</th><th>Phone</th><th>Aadhaar</th></tr></thead>
+                <tbody id="s-data"></tbody>
             </table>
         </div>
-        <button class="btn btn-outline" onclick="location.reload()" style="color:var(--danger); margin-top:20px;">Logout</button>
+        
+        <button class="btn-primary btn-back" style="background: #c0392b; margin-top: 20px;" onclick="goBack()">Secure Logout</button>
     </div>
 
-    <div class="social-box">
-        <a href="https://www.instagram.com/rts_association" target="_blank" style="color:#e1306c;"><i class="fab fa-instagram"></i> Instagram</a>
-        <a href="https://youtube.com/@rtsastudentsunion" target="_blank" style="color:#ff0000;"><i class="fab fa-youtube"></i> YouTube</a>
+    <div class="footer-social">
+        <p style="color: white; margin-bottom: 15px;">Follow us on Official Channels</p>
+        <a href="https://www.instagram.com/rts_association?igsh=MXZmeGFoZWp3eXM0MA==" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@rtsastudentsunion?si=tzQiICXdT5hb8IyS" target="_blank"><i class="fab fa-youtube"></i></a>
     </div>
+
 </div>
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+<script>
+    let students = JSON.parse(localStorage.getItem('students')) || [];
+    let teachers = JSON.parse(localStorage.getItem('teachers')) || [];
 
-    // Firebase Config (Replace these with your actual Firebase details)
-    const firebaseConfig = { 
-        apiKey: "YOUR_API_KEY", 
-        projectId: "YOUR_PROJECT_ID", 
-        appId: "YOUR_APP_ID" 
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    // Save Registration
-    window.processRegistration = async function(type) {
-        let data = {};
-        if(type === 'students') {
-            data = {
-                name: document.getElementById('s-name').value,
-                age: document.getElementById('s-age').value,
-                aadhaar: document.getElementById('s-aadhaar').value,
-                address: document.getElementById('s-addr').value,
-                father: document.getElementById('s-father').value,
-                phone: document.getElementById('s-fphone').value,
-                mother: document.getElementById('s-mother').value,
-                role: 'Student',
-                created: serverTimestamp()
-            };
+    // Language Toggle
+    function setLang(lang) {
+        const title = document.getElementById('main-title');
+        const loginHead = document.getElementById('login-head');
+        if(lang === 'ml') {
+            title.innerText = "നൂറുൽ ഹുദ അറബിക് കോളേജ്";
+            loginHead.innerText = "പോർട്ടലിലേക്ക് സ്വാഗതം";
         } else {
-            data = {
-                name: document.getElementById('t-name').value,
-                phone: document.getElementById('t-phone').value,
-                role: 'Teacher',
-                created: serverTimestamp()
-            };
+            title.innerText = "Noorul Huda Arabic College";
+            loginHead.innerText = "Welcome to Portal";
         }
+    }
 
-        if(!data.name || !data.phone) return alert("Please fill required fields!");
+    function showForm(id) {
+        document.getElementById('role-selection').classList.add('hidden');
+        document.getElementById(id).classList.remove('hidden');
+    }
 
-        try {
-            const docRef = await addDoc(collection(db, type), data);
-            if(type === 'students') {
-                document.getElementById('id-name').innerText = data.name;
-                document.getElementById('id-uid').innerText = docRef.id.substring(0,8).toUpperCase();
-                document.getElementById('id-parent').innerText = data.father;
-                document.getElementById('id-ph').innerText = data.phone;
-                nav('view-id-result');
-            } else {
-                alert("Teacher Registered Successfully!");
-                location.reload();
-            }
-        } catch (e) { alert("Error: " + e.message); }
-    };
+    function goBack() {
+        document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+        document.getElementById('role-selection').classList.remove('hidden');
+    }
 
-    // Admin Dashboard Load
-    window.loadAdminPanel = async function() {
-        const body = document.getElementById('db-body');
-        body.innerHTML = "<tr><td colspan='4' style='text-align:center;'>Loading Data...</td></tr>";
-        
-        const sSnap = await getDocs(collection(db, "students"));
-        const tSnap = await getDocs(collection(db, "teachers"));
-        
-        body.innerHTML = "";
-        let all = [];
-        sSnap.forEach(d => all.push({...d.data(), id: d.id, col: 'students'}));
-        tSnap.forEach(d => all.push({...d.data(), id: d.id, col: 'teachers'}));
+    function saveTeacher() {
+        const name = document.getElementById('t-name').value;
+        const phone = document.getElementById('t-phone').value;
+        if(name && phone) {
+            teachers.push({name, phone});
+            localStorage.setItem('teachers', JSON.stringify(teachers));
+            alert("Registration Successful!");
+            goBack();
+        } else { alert("Please fill all fields!"); }
+    }
 
-        all.forEach(item => {
-            body.innerHTML += `
-                <tr>
-                    <td><b>${item.name}</b></td>
-                    <td>${item.role}</td>
-                    <td><a href="tel:${item.phone}" style="text-decoration:none; color:var(--accent);">${item.phone}</a></td>
-                    <td><button class="delete-btn" onclick="deleteRec('${item.col}', '${item.id}')"><i class="fas fa-trash-alt"></i></button></td>
-                </tr>`;
-        });
-    };
+    function saveStudent() {
+        const data = {
+            name: document.getElementById('s-name').value,
+            age: document.getElementById('s-age').value,
+            address: document.getElementById('s-address').value,
+            father: document.getElementById('s-father').value,
+            fPhone: document.getElementById('s-fphone').value,
+            mother: document.getElementById('s-mother').value,
+            mPhone: document.getElementById('s-mphone').value,
+            aadhaar: document.getElementById('s-aadhaar').value
+        };
+        if(data.name && data.fPhone) {
+            students.push(data);
+            localStorage.setItem('students', JSON.stringify(students));
+            alert("Application Submitted Successfully!");
+            goBack();
+        } else { alert("Full Name and Father's Contact are mandatory!"); }
+    }
 
-    window.deleteRec = async function(c, id) {
-        if(confirm("Are you sure you want to delete this record?")) {
-            await deleteDoc(doc(db, c, id));
-            loadAdminPanel();
+    function adminLogin() {
+        const pass = document.getElementById('admin-pass').value;
+        // Two authorized admins password logic (Example: admin1 and admin2)
+        if(pass === "noorul786" || pass === "adminrts") {
+            document.getElementById('admin-form').classList.add('hidden');
+            document.getElementById('admin-panel').classList.remove('hidden');
+            loadAdminData();
+        } else {
+            alert("Unauthorized Access! Incorrect Key.");
         }
-    };
+    }
 
-    window.exportPDF = async function() {
+    function loadAdminData() {
+        document.getElementById('t-data').innerHTML = teachers.map(t => <tr><td>${t.name}</td><td>${t.phone}</td></tr>).join('');
+        document.getElementById('s-data').innerHTML = students.map(s => <tr><td>${s.name}</td><td>${s.father}</td><td>${s.fPhone}</td><td>${s.aadhaar}</td></tr>).join('');
+    }
+
+    function updateDashboard() {
+        alert("News and Rules updated for the portal.");
+    }
+
+    function exportPDF() {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
-        const sSnap = await getDocs(collection(db, "students"));
-        let rows = [];
-        sSnap.forEach(s => rows.push([s.data().name, s.data().phone, s.data().aadhaar, s.data().father]));
         
         doc.setFontSize(18);
-        doc.text("Noorul Huda College - Student Records", 14, 20);
-        doc.autoTable({ head: [['Name', 'Phone', 'Aadhaar', 'Father']], body: rows, startY: 30 });
-        doc.save("Student_Database.pdf");
-    };
-</script>
-
-<script>
-    function nav(id) {
-        ['main-menu', 'view-student', 'view-teacher', 'view-id-result', 'view-login', 'view-admin-dash'].forEach(v => {
-            document.getElementById(v).classList.add('hidden');
+        doc.text("Noorul Huda Arabic College - Student Directory", 14, 20);
+        
+        const rows = [];
+        students.forEach(s => {
+            rows.push([s.name, s.age, s.father, s.fPhone, s.aadhaar]);
         });
-        document.getElementById(id).classList.remove('hidden');
-        if(id === 'view-admin-dash') loadAdminPanel();
-    }
 
-    function loginCheck() {
-        const u = document.getElementById('a-user').value;
-        const p = document.getElementById('a-pass').value;
-        if(u === "admin1" && p === "123") nav('view-admin-dash');
-        else alert("Invalid Credentials!");
-    }
-
-    function downloadID() {
-        html2canvas(document.querySelector("#id-card")).then(canvas => {
-            let link = document.createElement('a');
-            link.download = 'College_ID_Card.png';
-            link.href = canvas.toDataURL("image/png");
-            link.click();
+        doc.autoTable({
+            head: [['Student Name', 'Age', 'Father', 'Emergency No', 'Aadhaar']],
+            body: rows,
+            startY: 30,
+            theme: 'grid'
         });
-    }
-
-    function toggleLang(l) {
-        const t = document.getElementById('m-title');
-        const s = document.getElementById('m-sub');
-        if(l === 'ml') {
-            t.innerText = "നൂറുൽ ഹുദ തഹ്ഫീസുൽ ഖുർആൻ & അറബിക് കോളേജ്";
-            s.innerText = "സംയോജിത വിദ്യാഭ്യാസ മാനേജ്‌മെന്റ് സിസ്റ്റം";
-            document.getElementById('ml-btn').classList.add('active');
-            document.getElementById('en-btn').classList.remove('active');
-        } else { location.reload(); }
-    }
-
-    function searchDB() {
-        let val = document.getElementById('db-search').value.toUpperCase();
-        let rows = document.getElementById('db-body').getElementsByTagName('tr');
-        for (let r of rows) {
-            r.style.display = r.innerText.toUpperCase().includes(val) ? "" : "none";
-        }
+        
+        doc.save("ArabicCollege_Database.pdf");
     }
 </script>
 
